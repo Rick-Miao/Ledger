@@ -3,6 +3,8 @@
 > 状态：可编译基线已建立（2026-12-21，task-1 / scout）
 > 需求基线：`Ledger_PRD.md` 第 16、18、19、20 章；架构约定见 `Docs/ARCHITECTURE.md`。
 > 未 commit / push；未读取或修改旧目录 `/Users/xiaobei/Documents/projects/Ledger/Ledger`。
+>
+> **后续状态（2026-12-21 19:03 追加）**：本文是 M0 历史快照。后续已完成真实 App 根视图、完整 UI、应用锁、平台集成、`LedgerWidgets` WidgetKit extension（按 §7 配方手工加入 `project.pbxproj`，已编译并嵌入 `PlugIns/LedgerWidgets.appex`）以及 XCUITest。iPhone 17 / iOS 27.3 模拟器已安装并实测：SwiftPM 254 tests / 37 suites，Xcode 模拟器 261 tests / 38 suites，XCUITest 7/7，普通启动成功。当前有效文档以 `README.md`、`Docs/TEST_REPORT.md`、`Docs/ARCHITECTURE.md` 为准；下文“无 runtime/未验证”等描述仅代表 M0 当时状态。
 
 ## 1. 环境与结论摘要
 

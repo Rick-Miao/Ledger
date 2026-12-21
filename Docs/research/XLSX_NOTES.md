@@ -3,6 +3,7 @@
 - 日期：2026-12-21（Asia/Shanghai）
 - 角色：XLSX 导出研究（子任务 `task-2`，owner `xlsx`）
 - 状态：**M0 原型已完成并通过本机自动化验证；尚未移入 LedgerCore / Xcode target；未 commit/push。**
+- **后续状态（2026-12-21 19:03 追加）**：XLSX 已移入 `Packages/LedgerCore/Sources/LedgerCore/Export/` 并接入 `store.exportXLSX`/ExportView；实际列 schema 已扩展（分币种汇总与分类汇总均 17 列，含收入/冲回/退款/净额等，详见 Export 源码与 `Docs/TEST_REPORT.md`）。14 条 Export 测试、openpyxl 990 checks 等自动化验证通过；**Excel/Numbers GUI 实开与真实打印未验证**。本文旧原型列描述仅作 M0 调研历史。
 - 写作范围：`Prototypes/XLSX/**`、`Docs/research/XLSX_NOTES.md`。未改 `Ledger/`、`Packages/`、`Package.swift`、其他文档。
 - 对应 PRD：§11 DATA-02（Excel 行）、§5.1（金额）、§5.2（日期/时区）、§16.1（真实 OOXML+ZIP、无第三方依赖）、§18 T23、§19 M0、§20.4（导出共享业务定义）。
 - 相关已有架构结论：[`Docs/ARCHITECTURE.md`](../ARCHITECTURE.md) §8（XLSX 行）、§11（STORE 与 Excel/Numbers 待 M4/M6 实测）。

@@ -2,6 +2,8 @@
 
 > 调研日期：2026-12-21。只读 SDK 调研；未改工程文件、未安装依赖、未下载 runtime、未 commit/push。
 >
+> **后续状态（2026-12-21 19:03 追加）**：API 调研已大量落地（App 锁/LAContext、通知、BGTask、Widget、AppIntents、Spotlight、Swift Charts 等）；iPhone 17 / iOS 27.3 模拟器上 261 单测 + 7 XCUITest 通过，generic 构建含 Widget 扩展成功。Face ID、CloudKit 同步、通知实际投递、BGTask 调度、Widget 真实刷新、Spotlight/Siri 仍未验证；详见 `Docs/TEST_REPORT.md`。
+>
 > 环境：macOS 27.3 arm64；Xcode 27.3 (27C47)；iPhoneOS 27.3 SDK；部署目标 iOS 26.0；工程使用 Swift 6 语言模式。
 >
 > **验证等级**（全文使用）：

@@ -127,3 +127,14 @@ SwiftData 只有一个云同步业务实体 `LedgerRecordEntity`（一个版本�
 - 不对账单日/还款日做银行规则推算，仅保存与展示。
 - XLSX STORE 压缩率较低但格式合规；Excel/Numbers 实际打开需在 M4/M6 记录环境验证。
 - CloudKit 生产 schema、跨设备同步、提醒后台投递、Widget 实际刷新、Face ID 与真机行为取决于签名/账号/真机，当前尚不能验证，后续以实测证据更新。
+
+## 12. 2026-12-21 实现落点与实测状态（补充）
+
+- **App 入口与运行时**：`Ledger/App/LedgerApp.swift` → `RootView`；`AppRuntime` 统一创建 SwiftData 容器/`LedgerStore`、`AppServices`、`AppRouter`、`SyncMonitor`、`NotificationCoordinator`。根注入 store/services/router/syncMonitor/notifications；`RootView` 以单一 `.sheet(item:)` 路由快速记账、设置、预算、储蓄、模板、周期、分账、导出与交易详情；预算/储蓄/模板/周期/分账/详情均有“完成”关闭按钮。根内容与各根级 sheet 均挂 `.ledgerPasswordPromptHost()`，授权密码表单可覆盖在深层页面之上。
+- **持久化启动策略**：真机签名构建默认 CloudKit；模拟器临时构建默认 `LedgerLocal` 并显示回退原因（避免无签名 CloudKit 权限时后台 SIGTRAP）；`--enable-cloudkit` 可显式尝试。`makeAppHandle` 对真机 CloudKit 初始化失败仍保留独立本地库回退。
+- **运行时派生工作**：`store.changeTick` 驱动串行合并的派生循环：周期补算 → 通知同步 → Widget 快照 → 自动备份 → 消费待处理入口（Shortcut/URL）；后台由 `BackgroundTaskBridge`（BGAppRefreshTask）调用同一组工作；场景切换处理遮盖/锁定、Widget 隐私门禁刷新与后台排程。
+- **UI 落点**：`Ledger/Features/` 下 11 个功能域共约 9 万行 Swift（含测试）；`SharedUI` 的 `AmountText` 与各报表/账务自建金额组件共同保证遮罩；图表在遮罩时整块替换为隐私占位、不渲染 Chart/轴/数值。Settings 14 个文件含管理/通知/iCloud/安全/导入/导出/备份恢复/删除全部数据。截图证据见 `Docs/evidence/`。
+- **Core 扩展**：`Data/LedgerStore+ImportExport.swift`（约 1.7k 行）与 `+Backup.swift`（约 1.1k 行）、`Backup/BackupFileStore.swift`、`Export/`（XLSX/PDF）、`Platform/WidgetSnapshot.swift`、`Data/LedgerStore+Notifications.swift`；`LedgerBootstrap.*UnclassifiedCategoryID` 与默认 seed 键已统一为 `uncategorized` 并加回归测试。
+- **平台**：`Platform/Security`（PasswordHasher/KeychainStore/AppServices/LockScreen/PasswordPrompt/PrivacyShield/AuthorizationPromptHost）、`Sync/SyncMonitor`、`Notifications/NotificationCoordinator`、`Widget/WidgetSnapshotCoordinator`、`AppIntents/{ShortcutBridge,LedgerAppIntents}`、`Spotlight/SpotlightCoordinator`、`Background/BackgroundTaskBridge`；`LedgerWidgets/` 真实 WidgetKit 扩展（总览 small/medium + 锁屏 accessory 快捷入口）。`Ledger.xcodeproj` 已手工加入 Widget target、LedgerCore 依赖与嵌入 Copy Files phase。
+- **实测**：2026-12-21，iPhone 17 / iOS 27.3 模拟器：SwiftPM 254 tests / 37 suites 通过；Xcode `LedgerTests` 261 tests / 38 suites 通过（含 7 条 SecurityTests）；XCUITest 7 tests 全通过；generic simulator 构建 `BUILD SUCCEEDED` 且嵌入 `LedgerWidgets.appex`；普通启动（模拟器本机回退）成功。详细证据/未验证项见 `Docs/TEST_REPORT.md`。
+- **仍未验证**：真实设备与 CloudKit 同步、Face ID/LAContext 系统弹窗、通知投递、BGTask 调度、Widget 实际刷新、Spotlight/Siri、Files/ShareLink、Excel/Numbers GUI、真机 20k 性能、全量 VoiceOver/动态字体。未以模拟器编译/单测替代这些结论。
