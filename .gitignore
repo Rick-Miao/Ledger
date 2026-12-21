@@ -16,3 +16,7 @@ xcuserdata/
 *.store
 *.store-shm
 *.store-wal
+
+# XLSX prototype build products (samples + verification reports are kept)
+Prototypes/XLSX/out/.swift-module-cache/
+Prototypes/XLSX/out/bin/

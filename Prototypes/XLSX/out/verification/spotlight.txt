@@ -1,0 +1,16 @@
+=== out/ledger-export-sample.xlsx
+Imported '/Users/xiaobei/Documents/projects/Ledger/dsh/Prototypes/XLSX/out/ledger-export-sample.xlsx' of type 'org.openxmlformats.spreadsheetml.sheet' with plugIn /System/Library/Spotlight/Office.mdimporter.
+34 attributes returned
+=== out/edge-cases.xlsx
+Imported '/Users/xiaobei/Documents/projects/Ledger/dsh/Prototypes/XLSX/out/edge-cases.xlsx' of type 'org.openxmlformats.spreadsheetml.sheet' with plugIn /System/Library/Spotlight/Office.mdimporter.
+34 attributes returned
+=== out/empty-export.xlsx
+Imported '/Users/xiaobei/Documents/projects/Ledger/dsh/Prototypes/XLSX/out/empty-export.xlsx' of type 'org.openxmlformats.spreadsheetml.sheet' with plugIn /System/Library/Spotlight/Office.mdimporter.
+34 attributes returned
+kMDItemAuthors     = (
+    Ledger
+)
+kMDItemContentType = "org.openxmlformats.spreadsheetml.sheet"
+kMDItemDescription = "由 Ledger 在本机生成，含敏感财务信息，请妥善保管。金额数值列为币种最小单位整数（安全整数范围 ±9007199254740991）；金额精确列为规范十进制文本；数值列留空时以精确列为准。生成时间（UTC）：2026-12-21T02:00:00Z。"
+kMDItemSubject     = "导出范围与筛选：账期 2026-11-01 00:00 至 2026-12-01 00:00（Asia/Shanghai）；筛选：全部账户、全部币种、全部分类、全部类型"
+kMDItemTitle       = "Ledger 账单导出｜2026年11月"

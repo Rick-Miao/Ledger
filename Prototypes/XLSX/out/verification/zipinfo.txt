@@ -1,0 +1,45 @@
+=== out/ledger-export-sample.xlsx
+Archive:  out/ledger-export-sample.xlsx
+Zip file size: 46144 bytes, number of entries: 11
+-rw----     2.0 fat     1326 b- stor 26-Dec-21 02:00 [Content_Types].xml
+-rw----     2.0 fat      587 b- stor 26-Dec-21 02:00 _rels/.rels
+-rw----     2.0 fat     1241 b- stor 26-Dec-21 02:00 docProps/core.xml
+-rw----     2.0 fat      920 b- stor 26-Dec-21 02:00 docProps/app.xml
+-rw----     2.0 fat      633 b- stor 26-Dec-21 02:00 xl/workbook.xml
+-rw----     2.0 fat      847 b- stor 26-Dec-21 02:00 xl/_rels/workbook.xml.rels
+-rw----     2.0 fat     2537 b- stor 26-Dec-21 02:00 xl/styles.xml
+-rw----     2.0 fat    13923 b- stor 26-Dec-21 02:00 xl/worksheets/sheet1.xml
+-rw----     2.0 fat    13167 b- stor 26-Dec-21 02:00 xl/worksheets/sheet2.xml
+-rw----     2.0 fat     3393 b- stor 26-Dec-21 02:00 xl/worksheets/sheet3.xml
+-rw----     2.0 fat     6286 b- stor 26-Dec-21 02:00 xl/worksheets/sheet4.xml
+11 files, 44860 bytes uncompressed, 44860 bytes compressed:  0.0%
+=== out/edge-cases.xlsx
+Archive:  out/edge-cases.xlsx
+Zip file size: 47992 bytes, number of entries: 11
+-rw----     2.0 fat     1326 b- stor 26-Dec-21 02:05 [Content_Types].xml
+-rw----     2.0 fat      587 b- stor 26-Dec-21 02:05 _rels/.rels
+-rw----     2.0 fat     1255 b- stor 26-Dec-21 02:05 docProps/core.xml
+-rw----     2.0 fat      920 b- stor 26-Dec-21 02:05 docProps/app.xml
+-rw----     2.0 fat      633 b- stor 26-Dec-21 02:05 xl/workbook.xml
+-rw----     2.0 fat      847 b- stor 26-Dec-21 02:05 xl/_rels/workbook.xml.rels
+-rw----     2.0 fat     2537 b- stor 26-Dec-21 02:05 xl/styles.xml
+-rw----     2.0 fat    13308 b- stor 26-Dec-21 02:05 xl/worksheets/sheet1.xml
+-rw----     2.0 fat    10699 b- stor 26-Dec-21 02:05 xl/worksheets/sheet2.xml
+-rw----     2.0 fat     6606 b- stor 26-Dec-21 02:05 xl/worksheets/sheet3.xml
+-rw----     2.0 fat     7990 b- stor 26-Dec-21 02:05 xl/worksheets/sheet4.xml
+11 files, 46708 bytes uncompressed, 46708 bytes compressed:  0.0%
+=== out/empty-export.xlsx
+Archive:  out/empty-export.xlsx
+Zip file size: 19251 bytes, number of entries: 11
+-rw----     2.0 fat     1326 b- stor 26-Dec-21 02:10 [Content_Types].xml
+-rw----     2.0 fat      587 b- stor 26-Dec-21 02:10 _rels/.rels
+-rw----     2.0 fat     1238 b- stor 26-Dec-21 02:10 docProps/core.xml
+-rw----     2.0 fat      920 b- stor 26-Dec-21 02:10 docProps/app.xml
+-rw----     2.0 fat      633 b- stor 26-Dec-21 02:10 xl/workbook.xml
+-rw----     2.0 fat      847 b- stor 26-Dec-21 02:10 xl/_rels/workbook.xml.rels
+-rw----     2.0 fat     2537 b- stor 26-Dec-21 02:10 xl/styles.xml
+-rw----     2.0 fat     3178 b- stor 26-Dec-21 02:10 xl/worksheets/sheet1.xml
+-rw----     2.0 fat     2195 b- stor 26-Dec-21 02:10 xl/worksheets/sheet2.xml
+-rw----     2.0 fat     2122 b- stor 26-Dec-21 02:10 xl/worksheets/sheet3.xml
+-rw----     2.0 fat     2384 b- stor 26-Dec-21 02:10 xl/worksheets/sheet4.xml
+11 files, 17967 bytes uncompressed, 17967 bytes compressed:  0.0%

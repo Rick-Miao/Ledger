@@ -1,0 +1,326 @@
+Archive:  out/ledger-export-sample.xlsx
+There is no zipfile comment.
+
+End-of-central-directory record:
+-------------------------------
+
+  Zip archive file size:                     46144 (000000000000B440h)
+  Actual end-cent-dir record offset:         46122 (000000000000B42Ah)
+  Expected end-cent-dir record offset:       46122 (000000000000B42Ah)
+  (based on the length of the central directory and its expected offset)
+
+  This zipfile constitutes the sole disk of a single-part archive; its
+  central directory contains 11 entries.
+  The central directory is 719 (00000000000002CFh) bytes long,
+  and its (expected) offset in bytes from the beginning of the zipfile
+  is 45403 (000000000000B15Bh).
+
+
+Central directory entry #1:
+---------------------------
+
+  [Content_Types].xml
+
+  offset of local header from start of archive:   0
+                                                  (0000000000000000h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         b4746dbc
+  compressed size:                                1326 bytes
+  uncompressed size:                              1326 bytes
+  length of filename:                             19 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #2:
+---------------------------
+
+  _rels/.rels
+
+  offset of local header from start of archive:   1375
+                                                  (000000000000055Fh) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         da499ff2
+  compressed size:                                587 bytes
+  uncompressed size:                              587 bytes
+  length of filename:                             11 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #3:
+---------------------------
+
+  docProps/core.xml
+
+  offset of local header from start of archive:   2003
+                                                  (00000000000007D3h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         d94c3d1f
+  compressed size:                                1241 bytes
+  uncompressed size:                              1241 bytes
+  length of filename:                             17 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #4:
+---------------------------
+
+  docProps/app.xml
+
+  offset of local header from start of archive:   3291
+                                                  (0000000000000CDBh) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         5510c0db
+  compressed size:                                920 bytes
+  uncompressed size:                              920 bytes
+  length of filename:                             16 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #5:
+---------------------------
+
+  xl/workbook.xml
+
+  offset of local header from start of archive:   4257
+                                                  (00000000000010A1h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         7faee2eb
+  compressed size:                                633 bytes
+  uncompressed size:                              633 bytes
+  length of filename:                             15 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #6:
+---------------------------
+
+  xl/_rels/workbook.xml.rels
+
+  offset of local header from start of archive:   4935
+                                                  (0000000000001347h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         c72d1a60
+  compressed size:                                847 bytes
+  uncompressed size:                              847 bytes
+  length of filename:                             26 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #7:
+---------------------------
+
+  xl/styles.xml
+
+  offset of local header from start of archive:   5838
+                                                  (00000000000016CEh) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         caed58c0
+  compressed size:                                2537 bytes
+  uncompressed size:                              2537 bytes
+  length of filename:                             13 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #8:
+---------------------------
+
+  xl/worksheets/sheet1.xml
+
+  offset of local header from start of archive:   8418
+                                                  (00000000000020E2h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         c91d91ca
+  compressed size:                                13923 bytes
+  uncompressed size:                              13923 bytes
+  length of filename:                             24 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #9:
+---------------------------
+
+  xl/worksheets/sheet2.xml
+
+  offset of local header from start of archive:   22395
+                                                  (000000000000577Bh) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         3215a349
+  compressed size:                                13167 bytes
+  uncompressed size:                              13167 bytes
+  length of filename:                             24 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #10:
+---------------------------
+
+  xl/worksheets/sheet3.xml
+
+  offset of local header from start of archive:   35616
+                                                  (0000000000008B20h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         3e39fff7
+  compressed size:                                3393 bytes
+  uncompressed size:                              3393 bytes
+  length of filename:                             24 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+
+Central directory entry #11:
+---------------------------
+
+  xl/worksheets/sheet4.xml
+
+  offset of local header from start of archive:   39063
+                                                  (0000000000009897h) bytes
+  file system or operating system of origin:      MS-DOS, OS/2 or NT FAT
+  version of encoding software:                   2.0
+  minimum file system compatibility required:     MS-DOS, OS/2 or NT FAT
+  minimum software version required to extract:   2.0
+  compression method:                             none (stored)
+  file security status:                           not encrypted
+  extended local header:                          no
+  file last modified on (DOS date/time):          2026 Dec 21 02:00:00
+  32-bit CRC value (hex):                         6b0892d3
+  compressed size:                                6286 bytes
+  uncompressed size:                              6286 bytes
+  length of filename:                             24 characters
+  length of extra field:                          0 bytes
+  length of file comment:                         0 characters
+  disk number on which file begins:               disk 1
+  apparent file type:                             binary
+  non-MSDOS external file attributes:             000000 hex
+  MS-DOS file attributes (00 hex):                none
+
+  There is no file comment.
+

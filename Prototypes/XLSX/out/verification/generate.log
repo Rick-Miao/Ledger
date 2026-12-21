@@ -1,0 +1,4 @@
+SELF-TEST OK — 148 assertions passed
+wrote /Users/xiaobei/Documents/projects/Ledger/dsh/Prototypes/XLSX/out/ledger-export-sample.xlsx — 46144 bytes — sample ledger export: CNY + AUD, 9 transactions / 11 postings / 2 currency rows / 5 category rows
+wrote /Users/xiaobei/Documents/projects/Ledger/dsh/Prototypes/XLSX/out/edge-cases.xlsx — 47992 bytes — numeric boundaries (2^53-1, Int64.min/max, KWD 3dp, JPY 0dp) + text-safety cases
+wrote /Users/xiaobei/Documents/projects/Ledger/dsh/Prototypes/XLSX/out/empty-export.xlsx — 19251 bytes — empty result: four header-only sheets, zero summary rows

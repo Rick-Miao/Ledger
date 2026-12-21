@@ -1,0 +1,151 @@
+{
+  "generated_by": "Prototypes/XLSX/Scripts/verify_xlsx.py",
+  "environment": {
+    "python": "3.12.14",
+    "openpyxl": "3.1.5",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "limits": {
+    "safe_integer": 9007199254740991
+  },
+  "sample": {
+    "file_bytes": 46144,
+    "sha256": "d4336a76cc40ea824f7a562ad7d9e4a27cb49d1b906f6ea2adcca54f1b43d3c1",
+    "dimensions": {
+      "账单明细": [
+        10,
+        19
+      ],
+      "账户资金变动": [
+        12,
+        12
+      ],
+      "分币种收支汇总": [
+        3,
+        11
+      ],
+      "分类汇总": [
+        6,
+        13
+      ]
+    },
+    "numeric_cells": 57,
+    "max_abs_numeric": 1800000,
+    "formula_prefixed_cells_total": 24,
+    "formula_prefixed_notes": [
+      {
+        "sheet": "账单明细",
+        "cell": "Q2",
+        "text": "+86 138-0000-0000 预订早餐；老板说“马上好”",
+        "data_type": "s"
+      },
+      {
+        "sheet": "账单明细",
+        "cell": "Q8",
+        "text": "= 36.00 + 24.00\n超市采购（餐饮 36.00 / 日用 24.00）",
+        "data_type": "s"
+      },
+      {
+        "sheet": "账单明细",
+        "cell": "Q9",
+        "text": "-30.00 已退回信用卡；\"7 天无理由\"售后",
+        "data_type": "s"
+      },
+      {
+        "sheet": "账单明细",
+        "cell": "Q10",
+        "text": "@现金盘点：实际 20.00，校准差额 +20.00",
+        "data_type": "s"
+      }
+    ],
+    "reconciliation": {
+      "currency_summary_matches_transactions": true,
+      "currency_summary_matches_movements": true,
+      "category_totals_match_currency_summary": true,
+      "CNY_income_minor": 1800000,
+      "CNY_expense_minor": 96534,
+      "CNY_refund_minor": 3000,
+      "CNY_net_minor": 1706466,
+      "AUD_net_minor": 0,
+      "movement_totals_minor": {
+        "CNY": 1658466,
+        "AUD": 10500
+      }
+    }
+  },
+  "edge": {
+    "file_bytes": 47992,
+    "sha256": "b02b9940e5fb36361627918af45597080a2d26c1f1efc7d54ad91ce6e64e95d6",
+    "dimensions": {
+      "账单明细": [
+        9,
+        19
+      ],
+      "账户资金变动": [
+        9,
+        12
+      ],
+      "分币种收支汇总": [
+        8,
+        11
+      ],
+      "分类汇总": [
+        8,
+        13
+      ]
+    },
+    "numeric_cells": 66,
+    "max_abs_numeric": 9007199254740991,
+    "formula_prefixed_cells_total": 30,
+    "numeric_overflow_rows_账单明细": [
+      "edge-0002",
+      "edge-0003",
+      "edge-0005",
+      "edge-0006"
+    ],
+    "text_edge_highlights": {
+      "formula_notes": [
+        "=1+1",
+        "=HYPERLINK(...)",
+        "+SUM(A1:A2)",
+        "-2+3",
+        "@SUM(A1:A2)",
+        "\\t=1+1 前导制表符"
+      ],
+      "xml_escaped": "A&B <商家> \"引号\" 'apos'",
+      "newline": "第一行\\n第二行 (LF only; CRLF normalised)",
+      "control_char": "U+0001 -> U+FFFD",
+      "literal_ST_Xstring_escape": "_x000A_ written as _x005F_x000A_ (openpyxl reads the escaped form)",
+      "leading_trailing_spaces": "preserved (xml:space=preserve)",
+      "emoji": "🍜 preserved"
+    }
+  },
+  "empty": {
+    "file_bytes": 19251,
+    "sha256": "4af7d5e40094b596891e41c0b7a8983f3a4b23fc3f8499559d88165b2cb39798",
+    "dimensions": {
+      "账单明细": [
+        1,
+        19
+      ],
+      "账户资金变动": [
+        1,
+        12
+      ],
+      "分币种收支汇总": [
+        1,
+        11
+      ],
+      "分类汇总": [
+        1,
+        13
+      ]
+    },
+    "header_only": true
+  },
+  "checks_passed": 2215,
+  "checks_failed": 0,
+  "failures": [],
+  "result": "PASS"
+}

@@ -1,0 +1,20 @@
+Ledger XLSX prototype — independent verification
+Python 3.12.14 | openpyxl 3.1.5 | pandas (below)
+
+== ZIP/XML package checks: ledger-export-sample.xlsx
+
+== ZIP/XML package checks: edge-cases.xlsx
+
+== ZIP/XML package checks: empty-export.xlsx
+
+== ledger-export-sample.xlsx (openpyxl)
+
+== edge-cases.xlsx (numeric boundaries & text safety, openpyxl)
+
+== empty-export.xlsx (header-only, openpyxl)
+
+== pandas.read_excel (second consumer path, openpyxl engine)
+
+========================================================================
+RESULT: PASS — 2215 checks passed, 0 failed
+report: /Users/xiaobei/Documents/projects/Ledger/dsh/Prototypes/XLSX/out/verification/openpyxl-report.json

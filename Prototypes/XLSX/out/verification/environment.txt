@@ -1,0 +1,18 @@
+2026-12-21T18:01:04+0800
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+arm64
+Xcode 27.3
+Build version 27C47
+swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+Target: arm64-apple-macosx27.3.0
+UnZip 6.00 of 20 April 2009, by Info-ZIP, with modifications by Apple Inc.
+xmllint: using libxml version 21504
+python 3.12.14 | openpyxl 3.1.5 | pandas 3.0.1
+--- GUI app detection ---
+NOT FOUND /Applications/Numbers.app
+FOUND /Applications/Microsoft Excel.app
+16.118
+NOT FOUND /Applications/LibreOffice.app
+mdfind: /Applications/Microsoft Excel.app

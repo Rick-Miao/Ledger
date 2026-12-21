@@ -1,0 +1,42 @@
+=== out/ledger-export-sample.xlsx
+Archive:  out/ledger-export-sample.xlsx
+    testing: [Content_Types].xml      OK
+    testing: _rels/.rels              OK
+    testing: docProps/core.xml        OK
+    testing: docProps/app.xml         OK
+    testing: xl/workbook.xml          OK
+    testing: xl/_rels/workbook.xml.rels   OK
+    testing: xl/styles.xml            OK
+    testing: xl/worksheets/sheet1.xml   OK
+    testing: xl/worksheets/sheet2.xml   OK
+    testing: xl/worksheets/sheet3.xml   OK
+    testing: xl/worksheets/sheet4.xml   OK
+No errors detected in compressed data of out/ledger-export-sample.xlsx.
+=== out/edge-cases.xlsx
+Archive:  out/edge-cases.xlsx
+    testing: [Content_Types].xml      OK
+    testing: _rels/.rels              OK
+    testing: docProps/core.xml        OK
+    testing: docProps/app.xml         OK
+    testing: xl/workbook.xml          OK
+    testing: xl/_rels/workbook.xml.rels   OK
+    testing: xl/styles.xml            OK
+    testing: xl/worksheets/sheet1.xml   OK
+    testing: xl/worksheets/sheet2.xml   OK
+    testing: xl/worksheets/sheet3.xml   OK
+    testing: xl/worksheets/sheet4.xml   OK
+No errors detected in compressed data of out/edge-cases.xlsx.
+=== out/empty-export.xlsx
+Archive:  out/empty-export.xlsx
+    testing: [Content_Types].xml      OK
+    testing: _rels/.rels              OK
+    testing: docProps/core.xml        OK
+    testing: docProps/app.xml         OK
+    testing: xl/workbook.xml          OK
+    testing: xl/_rels/workbook.xml.rels   OK
+    testing: xl/styles.xml            OK
+    testing: xl/worksheets/sheet1.xml   OK
+    testing: xl/worksheets/sheet2.xml   OK
+    testing: xl/worksheets/sheet3.xml   OK
+    testing: xl/worksheets/sheet4.xml   OK
+No errors detected in compressed data of out/empty-export.xlsx.
