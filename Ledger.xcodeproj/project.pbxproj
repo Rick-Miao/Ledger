@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		A90000040000000000000001 /* LedgerCore in Frameworks */ = {isa = PBXBuildFile; productRef = A90000020000000000000001 /* LedgerCore */; };
 		A90000050000000000000001 /* LedgerCore in Frameworks */ = {isa = PBXBuildFile; productRef = A90000030000000000000001 /* LedgerCore */; };
+		A90000070000000000000001 /* LedgerCore in Frameworks */ = {isa = PBXBuildFile; productRef = A90000060000000000000001 /* LedgerCore */; };
+		A60000050000000000000001 /* LedgerWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* LedgerWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,12 +28,34 @@
 			remoteGlobalIDString = A30000010000000000000001;
 			remoteInfo = Ledger;
 		};
+		AA0000030000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A40000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A30000040000000000000001;
+			remoteInfo = LedgerWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A60000050000000000000002 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A60000050000000000000001 /* LedgerWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A20000010000000000000001 /* Ledger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ledger.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000020000000000000001 /* LedgerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LedgerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000030000000000000001 /* LedgerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LedgerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000040000000000000001 /* LedgerWidgets.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = LedgerWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -42,6 +66,14 @@
 				Resources/Ledger.entitlements,
 			);
 			target = A30000010000000000000001 /* Ledger */;
+		};
+		A100000E0000000000000001 /* Exceptions for "LedgerWidgets" folder in "LedgerWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				LedgerWidgets.entitlements,
+			);
+			target = A30000040000000000000001 /* LedgerWidgets */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -62,6 +94,14 @@
 		A10000030000000000000001 /* LedgerUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = LedgerUITests;
+			sourceTree = "<group>";
+		};
+		A10000040000000000000001 /* LedgerWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A100000E0000000000000001 /* Exceptions for "LedgerWidgets" folder in "LedgerWidgets" target */,
+			);
+			path = LedgerWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -90,6 +130,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A60000040000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A90000070000000000000001 /* LedgerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -99,6 +147,7 @@
 				A10000010000000000000001 /* Ledger */,
 				A10000020000000000000001 /* LedgerTests */,
 				A10000030000000000000001 /* LedgerUITests */,
+				A10000040000000000000001 /* LedgerWidgets */,
 				A50000020000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,6 +158,7 @@
 				A20000010000000000000001 /* Ledger.app */,
 				A20000020000000000000001 /* LedgerTests.xctest */,
 				A20000030000000000000001 /* LedgerUITests.xctest */,
+				A20000040000000000000001 /* LedgerWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -123,10 +173,12 @@
 				A60000010000000000000001 /* Sources */,
 				A60000010000000000000002 /* Frameworks */,
 				A60000010000000000000003 /* Resources */,
+				A60000050000000000000002 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				AB0000030000000000000001 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A10000010000000000000001 /* Ledger */,
@@ -184,6 +236,29 @@
 			productReference = A20000030000000000000001 /* LedgerUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		A30000040000000000000001 /* LedgerWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000050000000000000001 /* Build configuration list for PBXNativeTarget "LedgerWidgets" */;
+			buildPhases = (
+				A60000040000000000000001 /* Sources */,
+				A60000040000000000000002 /* Frameworks */,
+				A60000040000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000040000000000000001 /* LedgerWidgets */,
+			);
+			name = LedgerWidgets;
+			packageProductDependencies = (
+				A90000060000000000000001 /* LedgerCore */,
+			);
+			productName = LedgerWidgets;
+			productReference = A20000040000000000000001 /* LedgerWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -204,6 +279,9 @@
 					A30000030000000000000001 = {
 						CreatedOnToolsVersion = 27.3;
 						TestTargetID = A30000010000000000000001;
+					};
+					A30000040000000000000001 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
@@ -228,6 +306,7 @@
 				A30000010000000000000001 /* Ledger */,
 				A30000020000000000000001 /* LedgerTests */,
 				A30000030000000000000001 /* LedgerUITests */,
+				A30000040000000000000001 /* LedgerWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -248,6 +327,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A60000030000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A60000040000000000000003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -278,6 +364,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A60000040000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -290,6 +383,11 @@
 			isa = PBXTargetDependency;
 			target = A30000010000000000000001 /* Ledger */;
 			targetProxy = AA0000020000000000000001 /* PBXContainerItemProxy */;
+		};
+		AB0000030000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A30000040000000000000001 /* LedgerWidgets */;
+			targetProxy = AA0000030000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -534,6 +632,56 @@
 			};
 			name = Release;
 		};
+		A80000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = LedgerWidgets/LedgerWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HV4LLB63NL;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LedgerWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rickmiao.Ledger.LedgerWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A80000050000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = LedgerWidgets/LedgerWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HV4LLB63NL;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LedgerWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rickmiao.Ledger.LedgerWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -573,6 +721,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A70000050000000000000001 /* Build configuration list for PBXNativeTarget "LedgerWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A80000050000000000000001 /* Debug */,
+				A80000050000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -589,6 +746,11 @@
 			productName = LedgerCore;
 		};
 		A90000030000000000000001 /* LedgerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A90000010000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = LedgerCore;
+		};
+		A90000060000000000000001 /* LedgerCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A90000010000000000000001 /* XCLocalSwiftPackageReference "." */;
 			productName = LedgerCore;

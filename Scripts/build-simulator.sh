@@ -45,6 +45,7 @@ xcodebuild \
   -IDEPackageSupportDisableManifestSandbox=YES \
   -IDEPackageSupportDisablePluginExecutionSandbox=YES \
   CODE_SIGNING_ALLOWED=NO \
+  OTHER_SWIFT_FLAGS=-disable-sandbox \
   "$@" \
   "$ACTION" > "$LOG" 2>&1
 rc=$?

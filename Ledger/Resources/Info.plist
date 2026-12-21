@@ -6,6 +6,19 @@
 	<string>zh-Hans</string>
 	<key>CFBundleDisplayName</key>
 	<string>Ledger</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.rickmiao.Ledger</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ledger</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,6 +37,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>使用面容 ID 解锁 Ledger 或验证敏感操作；验证失败时始终可使用应用密码。</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -34,6 +49,11 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
+		<string>fetch</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.rickmiao.Ledger.refresh</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
