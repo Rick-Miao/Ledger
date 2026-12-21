@@ -1,0 +1,18 @@
+# Mac
+.DS_Store
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# App-generated
+*.store
+*.store-shm
+*.store-wal
