@@ -9,7 +9,7 @@ import Testing
 struct LedgerCorePlaceholderTests {
     @Test("模块可加载并暴露脚手架版本")
     func moduleLoads() {
-        #expect(LedgerCore.moduleName == "LedgerCore")
-        #expect(LedgerCore.scaffoldVersion == "0.1.0")
+        #expect(LedgerCoreInfo.moduleName == "LedgerCore")
+        #expect(LedgerCoreInfo.scaffoldVersion == "0.1.0")
     }
 }

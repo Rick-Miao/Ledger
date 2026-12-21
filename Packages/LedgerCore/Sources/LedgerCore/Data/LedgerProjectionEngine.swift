@@ -100,11 +100,18 @@ public enum LedgerProjectionEngine {
         let transactionRecords = activeRecords.filter { $0.entityType == .transaction }
         let nodes = decodeTransactionNodes(transactionRecords, issues: &issues)
         let nodesByLogical = Dictionary(grouping: nodes, by: \.logicalID)
+        var requestKeyToLogicalID: [String: UUID] = [:]
+        for node in nodes {
+            if let key = node.aggregate.idempotencyKey, !key.isEmpty {
+                requestKeyToLogicalID[key] = requestKeyToLogicalID[key] ?? node.logicalID
+            }
+        }
         let conflictByLogical = Dictionary(syncConflicts.map { ($0.logicalID, $0) }, uniquingKeysWith: { lhs, rhs in
             lhs.detectedAt >= rhs.detectedAt ? lhs : rhs
         })
 
         var transactionWinners: [UUID: TransactionAggregate] = [:]
+        var transactionWinnerRevisionIDs: [UUID: UUID] = [:]
         var conflicts: [TransactionConflictView] = []
         var pending: [PendingTransactionRevision] = []
 
@@ -119,6 +126,7 @@ public enum LedgerProjectionEngine {
             )
             if let winner = resolution.winner {
                 transactionWinners[logicalID] = winner.aggregate
+                transactionWinnerRevisionIDs[logicalID] = winner.revisionID
             }
             if let conflict = resolution.conflict {
                 conflicts.append(conflict)
@@ -182,6 +190,8 @@ public enum LedgerProjectionEngine {
             syncConflicts: syncConflicts,
             transactions: audit.validTransactions,
             transactionWinners: transactionWinners,
+            transactionWinnerRevisionIDs: transactionWinnerRevisionIDs,
+            requestKeyToLogicalID: requestKeyToLogicalID,
             invalidTransactionIDs: audit.invalidIDs,
             conflicts: conflicts,
             pendingRevisions: pending,

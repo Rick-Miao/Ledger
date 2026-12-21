@@ -122,6 +122,10 @@ public struct LedgerProjection: Sendable {
     public var transactions: [TransactionAggregate]
     /// 所有确定性胜出的 revision（含 tombstone、待修复的非法交易）；key 为 logicalID。
     public var transactionWinners: [UUID: TransactionAggregate]
+    /// 每个 logicalID 的确定性胜出 revisionID；编辑/删除以此作为 parentRevisionID。
+    public var transactionWinnerRevisionIDs: [UUID: UUID]
+    /// 已处理过的幂等请求 key -> 交易 logicalID；重复保存/重试直接返回既有结果。
+    public var requestKeyToLogicalID: [String: UUID]
     public var invalidTransactionIDs: Set<UUID>
     public var conflicts: [TransactionConflictView]
     public var pendingRevisions: [PendingTransactionRevision]
@@ -152,6 +156,8 @@ public struct LedgerProjection: Sendable {
         syncConflicts: [SyncConflict] = [],
         transactions: [TransactionAggregate] = [],
         transactionWinners: [UUID: TransactionAggregate] = [:],
+        transactionWinnerRevisionIDs: [UUID: UUID] = [:],
+        requestKeyToLogicalID: [String: UUID] = [:],
         invalidTransactionIDs: Set<UUID> = [],
         conflicts: [TransactionConflictView] = [],
         pendingRevisions: [PendingTransactionRevision] = [],
@@ -181,6 +187,8 @@ public struct LedgerProjection: Sendable {
         self.syncConflicts = syncConflicts
         self.transactions = transactions
         self.transactionWinners = transactionWinners
+        self.transactionWinnerRevisionIDs = transactionWinnerRevisionIDs
+        self.requestKeyToLogicalID = requestKeyToLogicalID
         self.invalidTransactionIDs = invalidTransactionIDs
         self.conflicts = conflicts
         self.pendingRevisions = pendingRevisions

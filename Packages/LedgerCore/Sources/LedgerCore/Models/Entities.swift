@@ -329,8 +329,10 @@ public struct LedgerDataset: Codable, Identifiable, Equatable, Hashable, Sendabl
 public enum LedgerBootstrap {
     public static let initialDatasetID = DeterministicID.uuid("ledger.dataset.initial")
     public static let settingsID = DeterministicID.uuid("ledger.settings")
-    public static let expenseUnclassifiedCategoryID = DeterministicID.uuid("category.expense.unclassified")
-    public static let incomeUnclassifiedCategoryID = DeterministicID.uuid("category.income.unclassified")
+    // 必须与 defaultCategories() 的确定性 key 一致（`expense.uncategorized` / `income.uncategorized`）。
+    // 曾经误用 `unclassified`，导致默认分类/手续费回退找不到系统“未分类”分类；保留常量名以免破坏 API。
+    public static let expenseUnclassifiedCategoryID = DeterministicID.uuid("category.expense.uncategorized")
+    public static let incomeUnclassifiedCategoryID = DeterministicID.uuid("category.income.uncategorized")
     public static let creditCardTypeID = DeterministicID.uuid("accountType.creditCard")
 
     public static func defaultAccountTypes() -> [AccountType] {

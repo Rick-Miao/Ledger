@@ -252,7 +252,8 @@ public struct ReportingCalendar: Equatable, Sendable {
     public func autoGranularity(for range: DateRange) -> DateBucketUnit {
         let days = max(1, range.duration / 86_400)
         if days <= 45 { return .day }
-        if days <= 180 { return .week }
+        // 75 天以上默认按月聚合；约三个月的自定义区间会用月桶，避免出现十几个周桶的拥挤图表。
+        if days <= 75 { return .week }
         if days <= 365 * 3 + 1 { return .month }
         return .year
     }
