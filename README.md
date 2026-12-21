@@ -8,7 +8,7 @@
 - 实测与未验证项：[Docs/TEST_REPORT.md](Docs/TEST_REPORT.md)
 - 数据格式 / 备份恢复 / 导入导出：[Docs/DATA_AND_BACKUP.md](Docs/DATA_AND_BACKUP.md)
 
-> 当前验证快照：2026-12-21，iPhone 17 模拟器（iOS 27.3 / 24C64），Xcode 27.3 / Swift 6.4.4，部署目标 iOS 26.0。**真实设备、CloudKit 跨设备同步、Face ID、通知投递、后台任务、Widget 运行时刷新仍未验证**；详见 [TEST_REPORT](Docs/TEST_REPORT.md)。
+> 当前验证快照：2026-12-21，iPhone 17 模拟器（iOS 27.3 / 24C64），Xcode 27.3 / Swift 6.4.4，部署目标 iOS 26.0。**个人版已实际安装并启动在已配对的物理 iPhone 17 上（免费个人团队签名，仅本机存储，App + Widget 进程运行中）**；CloudKit 跨设备同步、Face ID、通知投递、后台任务、Widget 运行时刷新仍未验证；详见 [TEST_REPORT](Docs/TEST_REPORT.md)。
 
 ## 已实现功能
 
@@ -40,7 +40,32 @@ Scripts/build-agent.sh lead build
 #       其中 PlugIns/LedgerWidgets.appex 已嵌入
 ```
 
-**模拟器的 CloudKit 说明**：`Scripts/build-agent.sh` 构建不带开发者签名；临时模拟器构建默认使用独立本机库（`LedgerLocal`），避免无 iCloud 权限时 CloudKit 容器在后台初始化崩溃。真机签名构建默认启用 CloudKit；在已配置 iCloud 签名权限与账号的模拟器中可用 `--enable-cloudkit` 启动参数显式尝试。状态页会如实显示“仅本机存储/回退原因”。
+**模拟器的 CloudKit 说明**：`Scripts/build-agent.sh` 构建不带开发者签名；临时模拟器构建默认使用独立本机库（`LedgerLocal`），避免无 iCloud 权限时 CloudKit 容器在后台初始化崩溃。带付费团队 iCloud 权限的真机构建默认启用 CloudKit；在已配置 iCloud 签名权限与账号的模拟器中可用 `--enable-cloudkit` 启动参数显式尝试。状态页会如实显示“仅本机存储/回退原因”。
+
+### 只装自己的 iPhone（免费个人团队，无需付费签名）
+
+如果只是自己用、装在自己的手机上，可以完全不使用付费开发者账号，也不需要 App Store 分发：
+
+```bash
+# 需要：iPhone 已解锁、已连接/配对、已开启开发者模式；Xcode 已登录 Apple ID（Settings → Accounts）
+Scripts/install-personal-device.sh
+# 也可指定设备：DEVICE_ID=<UDID> Scripts/install-personal-device.sh
+```
+
+脚本会：
+
+1. 用 `-allowProvisioningUpdates` 为当前自动签名团队（本项目为 `HV4LLB63NL`，免费个人团队）创建/更新开发描述文件；
+2. 以 `LEDGER_LOCAL_ONLY` 编译条件 + `Ledger/Resources/LedgerPersonal.entitlements` 构建个人版：**不启用 iCloud/CloudKit**，只保存本机；保留 App Group（Widget 可分享只读快照）、本地通知、Widget、本地备份与全部记账功能；
+3. 通过 `devicectl` 安装到已配对的 iPhone 并启动。
+
+**已验证**：2026-12-21 19:15 已用该脚本安装并启动到物理 iPhone 17；主 App 与 `LedgerWidgets` 扩展进程均在运行，真机截图见 [Docs/evidence/13-physical-iphone-ledger.png](Docs/evidence/13-physical-iphone-ledger.png)。
+
+注意事项：
+
+- **免费个人团队的签名通常 7 天后失效**（App 会无法打开）。到时重新运行同一脚本即可重新签名安装；**不要删除 App**，正常覆盖安装会保留本机数据。建议定期在 App 内创建完整 JSON 备份并保存到 Files。
+- 首次安装若系统提示“未受信任的开发者”，到 iPhone `设置 → 通用 → VPN 与设备管理` 信任你的开发者证书。
+- 个人团队**不支持 iCloud/CloudKit**：个人版是仅本机存储，不会跨设备同步；这不是崩溃/缺陷，状态页会说明。若以后使用付费团队并启用 iCloud，请改用完整 entitlements/构建配置（见下节），并先导出备份。
+- 直接打开 Xcode 对当前工程点 Run 仍会使用完整 iCloud entitlements，免费个人团队会报 “Personal development teams … do not support the iCloud capability”。请用上面的脚本；或把 Xcode 的签名团队换成支持 iCloud 的付费团队。
 
 ### 签名、CloudKit 与 App Group
 
@@ -52,7 +77,7 @@ Scripts/build-agent.sh lead build
 - Widget Bundle ID：`com.rickmiao.Ledger.LedgerWidgets`
 - Entitlements：`Ledger/Resources/Ledger.entitlements`、`LedgerWidgets/LedgerWidgets.entitlements`
 
-真机首次运行需为 CloudKit 容器部署开发 schema（在 Xcode 的 CloudKit 数据库或首次运行镜像初始化）；本会话**没有真实 iCloud 账号/设备签名 profile，未验证云端建库、双设备同步、账号切换、云端删除传播**。没登录 iCloud 时本地记账不受影响。切换 Apple ID / iCloud 账号前请先导出完整备份；不同账号的云端数据不会自动合并。
+真机首次运行需为 CloudKit 容器部署开发 schema（在 Xcode 的 CloudKit 数据库或首次运行镜像初始化）；完整版仍未在真机/真实 iCloud 账号上验证云端建库、双设备同步、账号切换、云端删除传播（免费个人团队也不支持 iCloud）。没登录 iCloud 时本地记账不受影响。切换 Apple ID / iCloud 账号前请先导出完整备份；不同账号的云端数据不会自动合并。
 
 ## 测试与验证
 
@@ -86,7 +111,7 @@ xcodebuild test -project Ledger.xcodeproj -scheme Ledger \
 - 在受限终端/自动审查沙箱里 `xcodebuild test` 可能报 `Pseudo Terminal Setup Error`（无法分配 pty）。在正常终端或允许 pty 的会话中运行即可；本会话用 `danger-full-access` 完成了运行。
 - 模拟器测试证据：**261 tests / 38 suites passed**（`LedgerTests`，含 7 条 SecurityTests）；**7 XCUITests / 0 failures**；日志路径与截图见 [TEST_REPORT](Docs/TEST_REPORT.md)。
 - 测试覆盖：金额/币种、日历/DST、交易规则与完整性、账户/分类/标签/迁移、revision DAG/冲突/待解析、SwiftData 持久化、模板/周期/预算/储蓄/账单查询、统计引擎、CSV/备份/恢复/删除/导出（17+14 条专项集成测试）、Widget 快照隐私、安全层等。
-- **未自动化/未验证**：真实设备安装签名、Face ID/触控 ID 系统弹窗、CloudKit 同步、iCloud 账号切换、通知实际投递/权限弹窗、BGTask 调度、Widget 在桌面/锁屏的实际刷新、Spotlight 搜索/点击、Siri/App Intents 运行、分享面板/Files 选择器、Excel/Numbers GUI 实开、真实打印、VoiceOver/动态字体全量走查、20k 数据在真机上的性能。详见 [TEST_REPORT](Docs/TEST_REPORT.md)。
+- **未自动化/未验证**：完整版/付费团队的真机 CloudKit 签名、Face ID/触控 ID 系统弹窗、CloudKit 同步、iCloud 账号切换、通知实际投递/权限弹窗、BGTask 调度、Widget 在桌面/锁屏的实际刷新、Spotlight 搜索/点击、Siri/App Intents 运行、分享面板/Files 选择器、Excel/Numbers GUI 实开、真实打印、VoiceOver/动态字体全量走查、20k 数据在真机上的性能。个人版真机安装与启动已验证；仅本机存储。详见 [TEST_REPORT](Docs/TEST_REPORT.md)。
 
 模拟器 UI 测试启动参数：`--ui-testing` 使用内存 SwiftData、隔离 UserDefaults/Keychain 命名空间并禁用真实生物识别弹窗；`--ui-testing-reset` 额外清空测试命名空间。不要用普通启动参数把它当生产隔离手段。
 

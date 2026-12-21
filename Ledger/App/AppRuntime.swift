@@ -29,14 +29,15 @@ final class AppRuntime {
         } else if Self.shouldEnableCloudKit() {
             handle = LedgerPersistence.makeAppHandle(cloudKitEnabled: true, inMemory: false)
         } else {
-            // 模拟器临时构建默认使用独立本地库：无开发者签名时 CloudKit 容器会在后台初始化中 SIGTRAP，
-            // 无法通过 do/catch 优雅回退。真机构建启用 CloudKit；模拟器可用 `--enable-cloudkit`
-            // 显式尝试（需带完整 iCloud 签名权限与已登录 iCloud 账号）。
+            // 模拟器临时构建 / 个人开发团队（免费签名）构建默认使用独立本地库：
+            // 无 CloudKit 权限时把 SwiftData 配成 CloudKit 容器会在后台初始化中 SIGTRAP，
+            // 无法通过 do/catch 优雅回退。真机+付费开发者团队构建启用 CloudKit；
+            // 模拟器可用 `--enable-cloudkit` 显式尝试（需带完整 iCloud 签名权限与已登录 iCloud 账号）。
             let local = LedgerPersistence.makeAppHandle(cloudKitEnabled: false, inMemory: false)
             handle = LedgerPersistenceHandle(
                 container: local.container,
                 mode: .localOnly,
-                fallbackReason: "当前为 iOS 模拟器临时构建，默认使用仅本机存储；真机签名构建会启用 iCloud，模拟器也可用 --enable-cloudkit 显式尝试。"
+                fallbackReason: Self.localOnlyFallbackReason
             )
         }
         self.persistenceMode = handle.mode
@@ -56,11 +57,23 @@ final class AppRuntime {
     /// 真机签名构建启用 CloudKit（未登录 iCloud 时由系统异步等待，不阻断本地记账）；
     /// 模拟器临时构建默认本机存储，避免无签名 CloudKit 容器初始化崩溃；可用启动参数显式尝试。
     private static func shouldEnableCloudKit() -> Bool {
+        #if LEDGER_LOCAL_ONLY
+        // 个人开发团队构建（免费签名）没有 iCloud 能力，强制仅本机存储。
+        return false
+        #endif
         if ProcessInfo.processInfo.arguments.contains("--enable-cloudkit") { return true }
         #if targetEnvironment(simulator)
         return false
         #else
         return true
+        #endif
+    }
+
+    private static var localOnlyFallbackReason: String {
+        #if LEDGER_LOCAL_ONLY
+        return "当前为个人使用构建（免费个人开发团队不支持 iCloud），已使用仅本机存储；账本数据保存在本机，可随时导出完整 JSON 备份。"
+        #else
+        return "当前为 iOS 模拟器临时构建，默认使用仅本机存储；真机签名构建会启用 iCloud，模拟器也可用 --enable-cloudkit 显式尝试。"
         #endif
     }
 

@@ -64,6 +64,7 @@
 			membershipExceptions = (
 				Resources/Info.plist,
 				Resources/Ledger.entitlements,
+				Resources/LedgerPersonal.entitlements,
 			);
 			target = A30000010000000000000001 /* Ledger */;
 		};

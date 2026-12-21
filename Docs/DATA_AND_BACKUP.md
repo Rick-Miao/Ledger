@@ -82,6 +82,7 @@
 ## 6. CloudKit 与数据隔离
 
 - 真机签名构建使用单 `ModelConfiguration` + `.private("iCloud.com.rickmiao.Ledger")`；所有字段有默认/可选、无关系/唯一约束。
+- **自己手机个人版**：免费个人开发团队不支持 iCloud/CloudKit，使用 `Scripts/install-personal-device.sh` 构建 `LEDGER_LOCAL_ONLY` 个人版（仅本机 `LedgerLocal`，保留 App Group/Widget、本地备份与导出）；不会同步云端。已实际安装并启动在物理 iPhone 17 上（见 TEST_REPORT §4.1）。
 - 启动：若 CloudKit 容器初始化失败，回退独立 `LedgerLocal` 库（不删除旧库、不改名复用），回退原因在同步状态页显示；模拟器临时构建默认本地库（避免无签名权限时后台崩溃），`--enable-cloudkit` 可显式尝试。
 - `SyncMonitor` 只依据 `CKContainer.accountStatus` 与 `NSPersistentCloudKitContainer.eventChangedNotification` 展示：未登录/受限/暂时不可用 → 仍可本机记账；只有近期真实成功的 export/import 事件才显示“最近上传/拉取成功”；不提供假同步开关。
 - 账号切换风险：不同 iCloud 账号的数据不会自动合并；切换前导出完整备份，恢复使用新 generation；**真实双设备策略/冲突合并/云端删除未验证**。

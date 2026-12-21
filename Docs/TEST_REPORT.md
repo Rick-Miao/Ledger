@@ -1,6 +1,6 @@
 # Ledger 测试与验收报告
 
-> 快照时间：2026-12-21 19:03（Asia/Shanghai）。环境：macOS 27.3 arm64、Xcode 27.3 (27C47)、Swift 6.4.4、iOS 27.3 Simulator Runtime (24C64)、部署目标 iOS 26.0、测试模拟器 iPhone 17（UDID `F4C6E8E4-062E-4ED6-8B75-EDAF9934DD3F`）。
+> 快照时间：2026-12-21 19:15（Asia/Shanghai）。环境：macOS 27.3 arm64、Xcode 27.3 (27C47)、Swift 6.4.4、iOS 27.3 Simulator Runtime (24C64)、部署目标 iOS 26.0、测试模拟器 iPhone 17（UDID `F4C6E8E4-062E-4ED6-8B75-EDAF9934DD3F`）、物理 iPhone 17（UDID `00008150-0004256C0185401C`）。
 >
 > **诚实声明**：本报告只把实际执行并通过的项目标为通过。真实设备签名安装、CloudKit 同步、Face ID/触控 ID、通知实际投递、BGAppRefreshTask 调度、Widget 桌面/锁屏真实刷新、Spotlight/Siri 搜索与运行、Files/分享面板、Excel/Numbers GUI 实开、真实打印等未在本会话验证，见 §5。
 
@@ -14,6 +14,7 @@
 | Generic iOS Simulator 构建（App + Widget + 测试 targets） | **BUILD SUCCEEDED**，0 error / 0 warning（增量最终轮） | `.build/agents/lead/xcode/logs/xcodebuild.log`（18:59） |
 | Widget 嵌入 | `Ledger.app/PlugIns/LedgerWidgets.appex` 存在，签名/独立 Bundle ID 正确 | `.build/agents/lead/xcode/DerivedData/.../Ledger.app/PlugIns/` |
 | 普通 App 启动（非 UI 测试模式，模拟器） | 成功进入首次启动向导；进程保持存活；无崩溃 | `Docs/evidence/00-normal-launch-local-fallback.png` |
+| **真机个人版**（免费个人团队签名，仅本机存储） | **已构建、安装并启动到物理 iPhone 17**；主 App 与 `LedgerWidgets` 进程均在运行 | `Scripts/install-personal-device.sh`；日志 `.build/ios/logs/personal-device-build.log`；真机截图 `Docs/evidence/13-physical-iphone-ledger.png` |
 | 小程序/E2E 截图 | 12 张真实模拟器截图 | `Docs/evidence/01…12*.png` |
 
 说明：SwiftPM 在 macOS 上跳过 `SecurityTests`（`#if canImport(UIKit)`，7 条）；所以 254 + 7 = 261 条 Xcode 测试。`@Test` 声明的总数为 261（含 SecurityTests 7 条）。Xcode 日志里的 XCTest 执行 0 tests 属正常：本工程全部用 Swift Testing 框架，`** TEST SUCCEEDED **` 与 Swift Testing 的 `Test run with 261 tests in 38 suites passed` 共同构成结果。
@@ -115,11 +116,23 @@ xcrun simctl launch booted com.rickmiao.Ledger --ui-testing --ui-testing-reset
 - 普通启动初次曾暴露真实问题：临时模拟器构建无有效 CloudKit 签名权限，SwiftData CloudKit 容器在后台初始化 `SIGTRAP`（崩溃报告 `Ledger-2026-12-21-183555.ips`）。修复：`AppRuntime` 在模拟器/无签名场景默认使用独立本机库并明确记录回退原因；真机签名构建启用 CloudKit；`--enable-cloudkit` 可显式尝试。复测普通启动成功（pid 存活、欢迎页可见、无新崩溃报告）。
 - 引导 UI 与常规流程截图已核验视觉；未做像素级设计验收/动态字体全量审阅。
 
+### 4.1 真机个人版安装验证（2026-12-21 19:14–19:15）
+
+- 背景：本机只有 **免费个人开发团队**（Team `HV4LLB63NL` / “Pengzhe Miao”）；Xcode 自动签名尝试完整 entitlements 时明确报错：`Personal development teams ... do not support the iCloud capability`。这是 Apple 的团队能力限制，不是“不用签名”可以绕开。
+- 处理：新增 `Ledger/Resources/LedgerPersonal.entitlements`（仅 App Group，不含 iCloud）和编译条件 `LEDGER_LOCAL_ONLY`（`AppRuntime` 强制 `LedgerLocal` 仅本机存储并显示原因）；新增 `Scripts/install-personal-device.sh`，用 `-allowProvisioningUpdates -allowProvisioningDeviceRegistration` + 命令行覆盖个人 entitlements 构建、安装、启动。项目默认的完整 CloudKit 配置保持不变。
+- **实测结果**：
+  - `xcodebuild ... -destination 'platform=iOS,id=00008150-0004256C0185401C' ... build` → **BUILD SUCCEEDED**；已生成 `iOS Team Provisioning Profile: com.rickmiao.Ledger` 与 `...LedgerWidgets`，App 与 Widget 均签名成功；**App Group 在个人团队下可用**（Widget 仍保留）。
+  - `devicectl device install app` → **App installed**（bundle `com.rickmiao.Ledger`）；`devicectl device info apps` 列出 Ledger 1.0。
+  - `devicectl device process launch` → **Launched application**；`devicectl device info processes` 同时看到主 App 与 `LedgerWidgets.appex` 进程；`devicectl device info lockState` 显示已解锁运行。
+  - `devicectl device capture screenshot` 获取到真机总览界面（已有本机数据）：`Docs/evidence/13-physical-iphone-ledger.png`。
+- 限制：个人版**不含 iCloud**（不验证 CloudKit），也没有在真机上重新走全部 XCUITest/通知/生物识别；免费签名预计约 7 天过期，届时重跑脚本重新签名安装即可（不要删 App）。完整版/付费团队真机 CloudKit 仍未验证。
+
 ## 5. 未验证 / 未自动化（必须知悉）
 
 | 项目 | 状态 / 原因 |
 |---|---|
-| 真机安装、开发者签名/描述文件、Device build | **未验证**。本会话仅在模拟器构建/运行；签名 profile 未配置/登录，未传 `-allowProvisioningUpdates`。 |
+| 真机安装（个人版） | **已验证**：免费个人团队自动签名、App + Widget 安装并启动（仅本机存储，无 iCloud）。见 §4.1。 |
+| 完整版/付费团队真机 Device build、CloudKit entitlements | **未验证**。个人团队不支持 iCloud；本机无付费团队账号。 |
 | CloudKit schema 初始化、跨设备同步、账号切换、云端删除 | **未验证**。无 iCloud 账号登录/真机；模拟器默认本机回退；`SyncMonitor` 只显示真实 CK 状态/事件，未伪造“已同步”。 |
 | Face ID / 触控 ID 系统交互 | **未验证**。模拟器测试禁用生物识别；`SecurityTests` 覆盖密码/状态机与回退逻辑，但真实 `LAContext` 弹窗/取消路径未运行。 |
 | 应用密码忘记 → 系统设备所有者验证重置 | **未验证** UI 系统弹窗；逻辑/降级说明已实现，单元测试未覆盖（需真实 LAContext）。 |
@@ -145,6 +158,7 @@ xcrun simctl launch booted com.rickmiao.Ledger --ui-testing --ui-testing-reset
 5. **Widget/默认分类/`ProgressView.controlSize(.25)` 等编译问题**：在集成过程中发现并修复；最终全 target 构建成功。
 6. **XCUITest 发现的测试交互问题**（非产品缺陷）：SwiftUI Form 的 Toggle 需点击右侧开关区域；较长 Form 的 lazy 元素需滚动；确认对话框按钮可能重复出现需 `.firstMatch`；已据实调整测试并在真实 UI 上通过。
 7. **从 Bills 推入的交易详情编辑后可正常返回详情并显示新备注**（最终 `testTransactionDetailEditDeleteAndUndo` 通过）。从总览以 root sheet 打开详情的嵌套 sheet 行为未被专项端到端覆盖，建议真机/后续回归检查编辑/退款等内层 sheet 关闭后是否仍停留详情。
+8. **免费个人团队不支持 iCloud**：完整 entitlements 的自动签名失败（明确错误如上）；已新增个人 entitlements + `LEDGER_LOCAL_ONLY` + `Scripts/install-personal-device.sh`，并在物理 iPhone 上成功安装/启动个人版（仅本机存储、保留 Widget/App Group）。完整 CloudKit 配置仍保留给付费团队构建。
 
 ## 7. 测试资产位置
 

@@ -5,6 +5,8 @@
 - 维护：需求追踪负责人（matrix）；唯一写作用域：`Docs/REQUIREMENTS_CHECKLIST.md`
 - 当前快照（2026-12-21 19:03）：**SwiftPM 254 tests / 37 suites、Xcode 模拟器单测 261 tests / 38 suites（含 SecurityTests 7）、XCUITest 7 tests / 0 failures（225.198s）、最终构建 0 error / 0 warning、普通启动成功；HEAD = origin/main = `ed9c1de`**。223 条需求：**通过 98**（核心测试 77、核心+模拟器UI 5、模拟器实测 6、文档/审查 10）、已实现（核心测试通过；UI/集成未验证）74、待真机/外部验证 16、部分实现 28、已实现（代码/文档，未运行验证）7、未开始 0。真机/CloudKit/Face ID/通知/Widget 运行/外部应用等仍未验证（§19.4）。
 
+> **补充（2026-12-21 19:15，v0.4 表计数未重算）**：免费个人开发团队（`HV4LLB63NL`）签名构建不支持 iCloud；已新增仅本机存储的个人版（`LEDGER_LOCAL_ONLY` + `LedgerPersonal.entitlements`）并通过 `Scripts/install-personal-device.sh` **实际安装、启动在物理 iPhone 17 上**（主 App + Widget 进程运行中；截图 `Docs/evidence/13-physical-iphone-ledger.png`）。因此“真机安装（个人版，仅本机）”由未验证变为已验证；**完整版 CloudKit/付费团队真机、iCloud 同步、Face ID/通知/BGTask/Widget 实际刷新等仍未验证**，Gate 的其余判断不变。详情见 `Docs/TEST_REPORT.md` §4.1。
+
 > 使用方式：实现/测试前先查对应 ID；每个阶段结束或每次合并前更新“状态”“证据/备注”，并在变更日志追加一行。禁止在没有可复现证据时把状态改为“通过”。
 
 ## 0. 维护规则
